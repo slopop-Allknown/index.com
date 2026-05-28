@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime Vanguards — Ultimate Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #05060f;
+    --bg2: #0b0d1e;
+    --card: #0f1128;
+    --border: #1e2244;
+    --accent: #e63e6d;
+    --accent2: #ff9a3c;
+    --accent3: #4fc3f7;
+    --gold: #ffd700;
+    --text: #e8eaf6;
+    --muted: #7c82a8;
+    --glow: rgba(230, 62, 109, 0.4);
+    --glow2: rgba(255, 154, 60, 0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated BG */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 20%, rgba(230,62,109,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(79,195,247,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 50% 50%, rgba(255,154,60,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* GRID PATTERN */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(30,34,68,0.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30,34,68,0.4) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,6,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.8rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent3); }
+
+  .update-badge {
+    background: linear-gradient(135deg, var(--accent), #c0115a);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    animation: pulse-badge 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-badge {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(230,62,109,0.5); }
+    50% { box-shadow: 0 0 0 6px rgba(230,62,109,0); }
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.5;
+  }
+
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 0.3rem;
+  }
+
+  .title-main {
+    display: block;
+    background: linear-gradient(135deg, #fff 30%, var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .title-sub {
+    display: block;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 0.6em;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  .hero-desc {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 580px;
+    margin: 1.5rem auto 2.5rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.75rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #c0115a);
+    color: #fff;
+    box-shadow: 0 0 20px var(--glow);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 35px var(--glow);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--accent3);
+    border: 1px solid var(--accent3);
+  }
+
+  .btn-outline:hover {
+    background: rgba(79,195,247,0.1);
+    transform: translateY(-2px);
+  }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: rgba(15,17,40,0.6);
+    backdrop-filter: blur(10px);
+    margin-bottom: 4rem;
+  }
+
+  .stat-item {
+    flex: 1;
+    max-width: 200px;
+    padding: 1.2rem 1.5rem;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent2), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ─── SECTIONS ─── */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section { margin-bottom: 5rem; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* ─── CARDS ─── */
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 1.2rem; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    border-color: rgba(230,62,109,0.4);
+    transform: translateY(-3px);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .card h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    color: #fff;
+  }
+
+  .card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 0.7rem;
+  }
+
+  /* ─── TIER TABLE ─── */
+  .tier-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 0.6rem;
+    transition: border-color 0.2s;
+  }
+
+  .tier-row:hover { border-color: rgba(255,215,0,0.3); }
+
+  .tier-badge {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .tier-s  { background: linear-gradient(135deg, #ff6b35, #e63e6d); color: #fff; }
+  .tier-ss { background: linear-gradient(135deg, var(--gold), #ff9a3c); color: #000; }
+  .tier-god { background: linear-gradient(135deg, #c084fc, #818cf8); color: #fff; }
+  .tier-a  { background: linear-gradient(135deg, #4ade80, #22c55e); color: #000; }
+  .tier-b  { background: linear-gradient(135deg, var(--accent3), #0ea5e9); color: #000; }
+
+  .tier-info { flex: 1; }
+  .tier-info h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #fff;
+  }
+  .tier-info p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+  .tier-units {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: flex-end;
+    max-width: 320px;
+  }
+
+  .unit-chip {
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.07);
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.1);
+    white-space: nowrap;
+  }
+
+  /* ─── STARTER PICKS ─── */
+  .starter-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    position: relative;
+    transition: all 0.2s;
+  }
+
+  .starter-card.recommended {
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(255,215,0,0.1);
+  }
+
+  .starter-card.recommended::after {
+    content: '★ RECOMMENDED';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: #000;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .starter-avatar {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.8rem;
+    filter: drop-shadow(0 0 15px rgba(255,215,0,0.3));
+  }
+
+  .starter-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .starter-rating {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin: 0.5rem 0;
+  }
+
+  .star { color: var(--gold); font-size: 0.8rem; }
+  .star.empty { color: var(--border); }
+
+  .starter-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+  /* ─── CHECKLIST ─── */
+  .checklist { list-style: none; }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(30,34,68,0.6);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .checklist li:last-child { border-bottom: none; }
+
+  .check-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    background: rgba(230,62,109,0.15);
+    border: 1px solid var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    color: var(--accent);
+  }
+
+  .checklist li strong { color: var(--text); }
+
+  /* ─── CODES ─── */
+  .codes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.8rem; }
+
+  .code-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .code-card:hover { border-color: var(--accent2); background: rgba(255,154,60,0.05); }
+
+  .code-str {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent2);
+    letter-spacing: 1px;
+    flex: 1;
+  }
+
+  .code-reward { font-size: 0.75rem; color: var(--muted); }
+
+  .copy-btn {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(255,154,60,0.1);
+    border: 1px solid rgba(255,154,60,0.3);
+    color: var(--accent2);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .copy-btn:hover { background: rgba(255,154,60,0.25); }
+  .copy-btn.copied { background: rgba(79,195,247,0.15); border-color: var(--accent3); color: var(--accent3); }
+
+  /* ─── TIPS ─── */
+  .tip-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent3);
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 0.8rem;
+    transition: border-color 0.2s;
+  }
+
+  .tip-card:hover { border-left-color: var(--accent); }
+
+  .tip-card h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 0.95rem;
+    color: #fff;
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .tip-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+  /* ─── PROGRESS STEPS ─── */
+  .steps { position: relative; }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 24px;
+    bottom: 24px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--accent), var(--accent3));
+    opacity: 0.3;
+  }
+
+  .step {
+    display: flex;
+    gap: 1.2rem;
+    padding: 0 0 1.5rem 0;
+    position: relative;
+  }
+
+  .step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #c0115a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 15px var(--glow);
+  }
+
+  .step-content h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.3rem;
+    color: #fff;
+    padding-top: 8px;
+  }
+
+  .step-content p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  footer span { color: var(--accent); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero { animation: fadeInUp 0.6s ease both; }
+  .stats-bar { animation: fadeInUp 0.6s 0.2s ease both; }
+  .section { animation: fadeInUp 0.6s 0.3s ease both; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .tier-units { display: none; }
+    .stats-bar { flex-wrap: wrap; }
+    .stat-item { max-width: 50%; border-bottom: 1px solid var(--border); }
+  }
+
+  /* ─── HIGHLIGHT COLORS ─── */
+  .hl-red   { color: var(--accent); }
+  .hl-orange{ color: var(--accent2); }
+  .hl-blue  { color: var(--accent3); }
+  .hl-gold  { color: var(--gold); }
+
+  .warn-box {
+    background: rgba(255,154,60,0.07);
+    border: 1px solid rgba(255,154,60,0.25);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    font-size: 0.83rem;
+    color: var(--muted);
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+
+  .warn-box strong { color: var(--accent2); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">VANGUARD GUIDE</div>
+  <ul class="nav-links">
+    <li><a href="#beginner">Beginner</a></li>
+    <li><a href="#tiers">Tier List</a></li>
+    <li><a href="#codes">Codes</a></li>
+    <li><a href="#tips">Tips</a></li>
+  </ul>
+  <span class="update-badge">Update 12 ✦ Current</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Roblox Tower Defense</div>
+  <h1>
+    <span class="title-main">Anime Vanguards</span>
+    <span class="title-sub">Complete Game Guide</span>
+  </h1>
+  <p class="hero-desc">
+    Everything you need to dominate — from starter picks and team compositions to the current meta tier list, active codes, and pro tips for Infinite Mode and Boss Rush.
+  </p>
+  <div class="hero-cta">
+    <a href="#beginner" class="btn btn-primary">Start Here →</a>
+    <a href="#tiers" class="btn btn-outline">View Tier List</a>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">UPD 12</div>
+    <div class="stat-label">Painful Lessons</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">6+</div>
+    <div class="stat-label">New Units</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">SS</div>
+    <div class="stat-label">Top Meta Tier</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">10+</div>
+    <div class="stat-label">Active Codes</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">20K</div>
+    <div class="stat-label">Pity Guarantee</div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <!-- ─── WHAT PLAYERS NEED ─── -->
+  <section class="section" id="beginner">
+    <div class="section-header">
+      <div class="section-icon" style="background: rgba(230,62,109,0.15); border: 1px solid rgba(230,62,109,0.3);">🎯</div>
+      <h2 class="section-title">What Players Need to Know</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-tag" style="background:rgba(230,62,109,0.1); color:var(--accent);">Core Need</span>
+        <span class="card-icon">⚔️</span>
+        <h3>Best Unit Selection</h3>
+        <p>The #1 question in this game. New players constantly need to know which units to pick, keep, or evolve — and which to skip. Tier lists are essential reading.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag" style="background:rgba(255,154,60,0.1); color:var(--accent2);">Progression</span>
+        <span class="card-icon">💎</span>
+        <h3>Free Resources & Codes</h3>
+        <p>Gems, Gold, Trait Rerolls — everyone wants more for free. Active codes and daily login rewards are the fastest way to stockpile currency without spending Robux.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag" style="background:rgba(79,195,247,0.1); color:var(--accent3);">Strategy</span>
+        <span class="card-icon">🗺️</span>
+        <h3>Team Composition</h3>
+        <p>Knowing individual units isn't enough — players need synergy. Which units combo? Who buffs who? What carries Infinite Mode vs Boss Rush?</p>
+      </div>
+      <div class="card">
+        <span class="card-tag" style="background:rgba(255,215,0,0.1); color:var(--gold);">Gacha</span>
+        <span class="card-icon">🎲</span>
+        <h3>Summoning Strategy</h3>
+        <p>When to pull, which banners to target, and how the pity system works. Spending gems at the wrong time is the biggest rookie mistake.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag" style="background:rgba(196,132,252,0.1); color:#c084fc);">Upgrade</span>
+        <span class="card-icon">⬆️</span>
+        <h3>Trait & Evolution System</h3>
+        <p>Traits dramatically change unit performance. Players need to understand which traits to keep after rerolls and how to prioritize evolution materials.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag" style="background:rgba(230,62,109,0.1); color:var(--accent);">Endgame</span>
+        <span class="card-icon">🏆</span>
+        <h3>Infinite Mode & Worldlines</h3>
+        <p>Endgame content requires specialized builds. Infinite Mode demands sustained damage; Worldlines reset every update and require elemental adjustments.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STARTER GUIDE ─── -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background: rgba(255,215,0,0.1); border: 1px solid rgba(255,215,0,0.3);">🌟</div>
+      <h2 class="section-title">Choose Your Starter</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="warn-box">
+      💡 <div><strong>Don't overthink this.</strong> All three starters are D-tier in the late game and will be replaced once you summon your first Legendary or Mythic. The choice only matters for the first 2–3 Story stages.</div>
+    </div>
+
+    <div class="grid-3">
+      <div class="starter-card recommended">
+        <span class="starter-avatar">🌀</span>
+        <h3>LUFFO</h3>
+        <div class="starter-rating">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span>
+        </div>
+        <p>Best starter pick. His line-based AoE carries you through the first 3 Story stages. Stays effective the longest while you build your real roster.</p>
+      </div>
+      <div class="starter-card">
+        <span class="starter-avatar">🔥</span>
+        <h3>ROKU</h3>
+        <div class="starter-rating">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span><span class="star empty">★</span>
+        </div>
+        <p>Solid early damage but falls off after Planet Namak. A fine choice if Roku is your favourite — just focus on pulling better units fast.</p>
+      </div>
+      <div class="starter-card">
+        <span class="starter-avatar">⚡</span>
+        <h3>ICHIGA</h3>
+        <div class="starter-rating">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star empty">★</span><span class="star empty">★</span>
+        </div>
+        <p>Ichiga has flashy attacks but limited AoE. Falls off similarly to Roku. Pick him if you love the character — he'll still get you into the midgame fine.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TIER LIST ─── -->
+  <section class="section" id="tiers">
+    <div class="section-header">
+      <div class="section-icon" style="background: rgba(255,215,0,0.1); border: 1px solid rgba(255,215,0,0.3);">👑</div>
+      <h2 class="section-title">Unit Tier List — Update 12</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="tier-row">
+      <div class="tier-badge tier-god">GOD</div>
+      <div class="tier-info">
+        <h4>God Tier — Broken & Meta-Defining</h4>
+        <p>Often trade-only. Ignore conventional damage caps. Can solo endgame content.</p>
+      </div>
+      <div class="tier-units">
+        <span class="unit-chip">Lich King (Ruler)</span>
+      </div>
+    </div>
+
+    <div class="tier-row">
+      <div class="tier-badge tier-ss">SS</div>
+      <div class="tier-info">
+        <h4>SS Tier — Top Meta Picks</h4>
+        <p>Bring game-changing buffs, massive utility, and dictate the meta. Priority summons.</p>
+      </div>
+      <div class="tier-units">
+        <span class="unit-chip">Demon Leader (Control)</span>
+        <span class="unit-chip">God (Above Heaven)</span>
+        <span class="unit-chip">Rogita (Super 4)</span>
+        <span class="unit-chip">Ice Queen (Release)</span>
+        <span class="unit-chip">Alocard (Vampire King)</span>
+        <span class="unit-chip">Gujo (Infinity)</span>
+        <span class="unit-chip">Song Jinwu & Igros</span>
+      </div>
+    </div>
+
+    <div class="tier-row">
+      <div class="tier-badge tier-s">S</div>
+      <div class="tier-info">
+        <h4>S Tier — Strong & Reliable</h4>
+        <p>Top damage dealers and utility specialists. Excellent across all game modes.</p>
+      </div>
+      <div class="tier-units">
+        <span class="unit-chip">Iscanur (Pride)</span>
+        <span class="unit-chip">Pink Villain (Celestial)</span>
+        <span class="unit-chip">World Destroyer (Old)</span>
+        <span class="unit-chip">Divalo (Requiem)</span>
+        <span class="unit-chip">Cha-In (Blade Dancer)</span>
+      </div>
+    </div>
+
+    <div class="tier-row">
+      <div class="tier-badge tier-a">A</div>
+      <div class="tier-info">
+        <h4>A Tier — Great With Investment</h4>
+        <p>Strong units requiring specific team setups or higher upgrade investment.</p>
+      </div>
+      <div class="tier-units">
+        <span class="unit-chip">Igros (Elite Knight)</span>
+        <span class="unit-chip">Akazo (Destructive)</span>
+        <span class="unit-chip">Haruka Rin (Dancer)</span>
+        <span class="unit-chip">Sosuke (Storm)</span>
+        <span class="unit-chip">Saber (Black Tyrant)</span>
+      </div>
+    </div>
+
+    <div class="tier-row">
+      <div class="tier-badge tier-b">B</div>
+      <div class="tier-info">
+        <h4>B Tier — Niche / Situational</h4>
+        <p>Useful in specific stages or as fillers. Outclassed by higher tiers in most content.</p>
+      </div>
+      <div class="tier-units">
+        <span class="unit-chip">Valentine (Love Train)</span>
+        <span class="unit-chip">Dodara (Explosive)</span>
+        <span class="unit-chip">Agony</span>
+        <span class="unit-chip">Kinaru</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ACTIVE CODES ─── -->
+  <section class="section" id="codes">
+    <div class="section-header">
+      <div class="section-icon" style="background: rgba(79,195,247,0.1); border: 1px solid rgba(79,195,247,0.3);">🎁</div>
+      <h2 class="section-title">Active Codes (May 2026)</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="warn-box">
+      ⚠️ <div>Some codes require <strong>Level 30</strong> (NoCustoms, Chainsaws, 1WeekDelay, 2026). Codes are <strong>case-sensitive</strong> and expire roughly 2 weeks after release. Redeem in: Profile → Codes → Enter code → Redeem.</div>
+    </div>
+
+    <div class="codes-grid">
+      <div class="code-card">
+        <div>
+          <div class="code-str">OopsiePoopsie</div>
+          <div class="code-reward">100 Trait Rerolls · 100 Memoria Shards · 50,000 Flowers</div>
+        </div>
+        <button class="copy-btn" onclick="copyCode(this, 'OopsiePoopsie')">COPY</button>
+      </div>
+      <div class="code-card">
+        <div>
+          <div class="code-str">ExtraWeek</div>
+          <div class="code-reward">100 Trait Rerolls · 100 Memoria Shards</div>
+        </div>
+        <button class="copy-btn" onclick="copyCode(this, 'ExtraWeek')">COPY</button>
+      </div>
+      <div class="code-card">
+        <div>
+          <div class="code-str">Shinobi</div>
+          <div class="code-reward">20 Trait Rerolls · 2,000 Gems</div>
+        </div>
+        <button class="copy-btn" onclick="copyCode(this, 'Shinobi')">COPY</button>
+      </div>
+      <div class="code-card">
+        <div>
+          <div class="code-str">LotsofPresents!</div>
+          <div class="code-reward">Free Goodies — New Code!</div>
+        </div>
+        <button class="copy-btn" onclick="copyCode(this, 'LotsofPresents!')">COPY</button>
+      </div>
+      <div class="code-card">
+        <div>
+          <div class="code-str">ALMOST100K</div>
+          <div class="code-reward">Gems + Rewards (Lvl 10+)</div>
+        </div>
+        <button class="copy-btn" onclick="copyCode(this, 'ALMOST100K')">COPY</button>
+      </div>
+      <div class="code-card">
+        <div>
+          <div class="code-str">Winter26</div>
+          <div class="code-reward">Gems + Resources (Lvl 10+)</div>
+        </div>
+        <button class="copy-btn" onclick="copyCode(this, 'Winter26')">COPY</button>
+      </div>
+    </div>
+
+    <p style="font-size:0.75rem; color:var(--muted); margin-top:1rem;">📢 New codes drop in the <strong style="color:var(--text)">#announcements</strong> channel on the Anime Vanguards Discord and on developer Kitawari's Twitter/X first.</p>
+  </section>
+
+  <!-- ─── DAY 1 CHECKLIST ─── -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background: rgba(79,195,247,0.1); border: 1px solid rgba(79,195,247,0.3);">📋</div>
+      <h2 class="section-title">Day 1 — New Player Checklist</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <ul class="checklist">
+          <li><div class="check-icon">✓</div><div><strong>Pick Luffo</strong> as your starter unit for maximum early coverage.</div></li>
+          <li><div class="check-icon">✓</div><div><strong>Join the official Roblox group</strong> and like the game — earns you 250 free gems immediately.</div></li>
+          <li><div class="check-icon">✓</div><div><strong>Redeem all active codes</strong> above. The Update 12 codes alone give thousands of gems and rerolls.</div></li>
+          <li><div class="check-icon">✓</div><div><strong>Claim daily rewards</strong> — log in every day even if you don't play for free gems and resources.</div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul class="checklist">
+          <li><div class="check-icon">✓</div><div><strong>Check the Discord mailbox</strong> — developers send free Phoenix Shards and Elemental Shards to everyone.</div></li>
+          <li><div class="check-icon">✓</div><div><strong>Clear the first 3 Story stages</strong> with Luffo before spending gems on summons.</div></li>
+          <li><div class="check-icon">✓</div><div><strong>Save gems for a banner with an SS-tier unit.</strong> Don't pull on standard banners randomly.</div></li>
+          <li><div class="check-icon">✓</div><div><strong>Learn the pity system</strong> — a Vanguard-rarity unit is now guaranteed after 20,000 summons on the same banner.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROGRESSION STEPS ─── -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background: rgba(230,62,109,0.1); border: 1px solid rgba(230,62,109,0.3);">🚀</div>
+      <h2 class="section-title">7-Day Progression Plan</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Get Free Resources First</h4>
+          <p>Before playing a single stage, join the group, redeem all codes, and collect Discord mailbox rewards. You'll start with thousands of free gems — much easier summoning.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Clear Story Mode with Luffo</h4>
+          <p>Grind through the first 3 Story chapters. Luffo's AoE handles most early waves. Defeating story enemies generates Cash for upgrades mid-battle.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Target a Legendary or Mythic Banner</h4>
+          <p>Once you have a pool of gems, pull on a banner featuring an SS or S-tier unit. Even one good unit transforms your team. Alocard (Vampire King) is a great first pull.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>Learn Trait Rerolls</h4>
+          <p>Use Trait Rerolls (from codes and missions) to improve your top units' traits. Some traits provide 25–40% damage bonuses. Focus rerolls on your SS/S units first.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>Build a Synergy Team</h4>
+          <p>In Update 12, Demon Leader (Control) buffs all Demon Hunter allies by 30%. Build your team around passive synergies rather than just raw damage numbers.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <h4>Attempt Infinite Mode</h4>
+          <p>Once you have 2+ S-tier units, attempt Infinite Mode. Units with self-cleanse and damage-reduction ignore (like Lich King Ruler) are essential at high wave counts.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-content">
+          <h4>Tackle Worldlines & Guild System</h4>
+          <p>Worldlines reset each update with new elemental requirements. The new Guild System added in Update 12 opens co-op progression — join an active guild early for bonus rewards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PRO TIPS ─── -->
+  <section class="section" id="tips">
+    <div class="section-header">
+      <div class="section-icon" style="background: rgba(255,215,0,0.1); border: 1px solid rgba(255,215,0,0.3);">💡</div>
+      <h2 class="section-title">Pro Tips & Common Mistakes</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="tip-card">
+          <h4>🎯 Position for AoE Coverage</h4>
+          <p>Place AoE units at corners and bends in the enemy path — not in straight sections. Hitting enemies from multiple angles dramatically increases damage output per second.</p>
+        </div>
+        <div class="tip-card">
+          <h4>⏰ Save Gems for Limited Banners</h4>
+          <p>Limited banners (like anniversary events) feature stronger, trade-exclusive units at higher drop rates. Never spend your gem reserves on permanent standard banners if a limited event is coming.</p>
+        </div>
+        <div class="tip-card">
+          <h4>🔁 Trait Priority</h4>
+          <p>Not all traits are equal. AoE damage-boosting traits outperform single-target bonuses for wave-clearing. Check community tier lists for optimal traits on each unit before burning rerolls.</p>
+        </div>
+      </div>
+      <div>
+        <div class="tip-card">
+          <h4>⚡ Upgrade Mid-Wave</h4>
+          <p>Don't save your Cash for after waves. Upgrade your frontline units during combat — the extra damage often prevents break-through hits that cost you the whole run.</p>
+        </div>
+        <div class="tip-card">
+          <h4>🌙 Iscanur Timing (S Tier)</h4>
+          <p>Iscanur's passive scales with daytime — progress waves strategically when using him. Burning his passive window on weak waves is a major DPS waste at boss phases.</p>
+        </div>
+        <div class="tip-card">
+          <h4>🏅 Level-Gate Your Codes</h4>
+          <p>Several codes require Level 30 to redeem. Rush to Level 30 early using Story Mode grinding — you'll unlock a large batch of codes worth thousands of gems and hundreds of rerolls.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  Anime Vanguards Guide — Updated for <span>Update 12 · Painful Lessons</span> · May 2026<br>
+  <span style="color:var(--muted); margin-top:0.4rem; display:block;">This is a fan-made guide. Anime Vanguards is developed by Kitawari on Roblox.</span>
+</footer>
+
+<script>
+  function copyCode(btn, code) {
+    navigator.clipboard.writeText(code).then(() => {
+      btn.textContent = 'COPIED!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'COPY';
+        btn.classList.remove('copied');
+      }, 2000);
+    }).catch(() => {
+      btn.textContent = 'DONE';
+      setTimeout(() => { btn.textContent = 'COPY'; }, 2000);
+    });
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
